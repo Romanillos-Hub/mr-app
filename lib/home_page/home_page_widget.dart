@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class HomePageWidget extends StatefulWidget {
-  const HomePageWidget({Key key}) : super(key: key);
+  const HomePageWidget({Key? key}) : super(key: key);
 
   @override
   _HomePageWidgetState createState() => _HomePageWidgetState();
@@ -95,7 +95,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                             (gridViewGetSiempreAbiertoVideosResponse
                                                     ?.jsonBody ??
                                                 ''),
-                                            r'''$.videos''',
+                                            r'''$''',
                                           )?.toList() ??
                                           [])
                                       .take(30)
@@ -139,6 +139,10 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                                 url: getJsonField(
                                                   videosItem,
                                                   r'''$.url''',
+                                                ),
+                                                location: LatLng(
+                                                  getJsonField(videosItem, r'''$.latlng[0]''') ?? 0.0,
+                                                  getJsonField(videosItem, r'''$.latlng[1]''') ?? 0.0,
                                                 ),
                                               ),
                                             ),

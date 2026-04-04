@@ -7,18 +7,18 @@ import 'package:google_fonts/google_fonts.dart';
 
 class LocationMapWidget extends StatefulWidget {
   const LocationMapWidget({
-    Key key,
+    Key? key,
     this.latlng,
   }) : super(key: key);
 
-  final LatLng latlng;
+  final LatLng? latlng;
 
   @override
   _LocationMapWidgetState createState() => _LocationMapWidgetState();
 }
 
 class _LocationMapWidgetState extends State<LocationMapWidget> {
-  LatLng googleMapsCenter;
+  late LatLng googleMapsCenter;
   final googleMapsController = Completer<GoogleMapController>();
   final scaffoldKey = GlobalKey<ScaffoldState>();
 

@@ -2,6 +2,15 @@
 
 A new Flutter project.
 
+## TL;DR;
+
+In a linux terminal:
+
+```bash
+emulator -avd test_pixel
+flutter run
+```
+
 ## Getting Started
 
 FlutterFlow projects are built to run on the Flutter _stable_ release.

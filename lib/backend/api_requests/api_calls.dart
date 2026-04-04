@@ -8,7 +8,7 @@ class GetSiempreAbiertoVideosCall {
   static Future<ApiCallResponse> call() {
     return ApiManager.instance.makeApiCall(
       callName: 'Get Siempre Abierto Videos',
-      apiUrl: 'https://voicesfy.mnapplications.com/romanillos/siempreAbierto',
+      apiUrl: 'http://10.0.2.2:8080/video',
       callType: ApiCallType.GET,
       headers: {},
       params: {},

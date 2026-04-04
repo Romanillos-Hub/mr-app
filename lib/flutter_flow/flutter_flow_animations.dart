@@ -23,8 +23,8 @@ class AnimationState {
 class AnimationInfo {
   AnimationInfo({
     this.curve = Curves.easeInOut,
-    @required this.trigger,
-    @required this.duration,
+    required this.trigger,
+    required this.duration,
     this.delay = 0,
     this.fadeIn = false,
     this.initialState,
@@ -36,9 +36,9 @@ class AnimationInfo {
   final int duration;
   final int delay;
   final bool fadeIn;
-  final AnimationState initialState;
-  final AnimationState finalState;
-  CurvedAnimation curvedAnimation;
+  final AnimationState? initialState;
+  final AnimationState? finalState;
+  late CurvedAnimation curvedAnimation;
 }
 
 void createAnimation(AnimationInfo animation, TickerProvider vsync) {
@@ -80,33 +80,31 @@ extension AnimatedWidgetExtension on Widget {
         // they are first loaded, but before they are triggered.
         // The widget should remain as it is.
         if (animationInfo.curvedAnimation.status == AnimationStatus.dismissed) {
-          return child;
+          return child!;
         }
-        var returnedWidget = child;
-        if (animationInfo.initialState.offset.dx != 0 ||
-            animationInfo.initialState.offset.dy != 0 ||
-            animationInfo.finalState.offset.dx != 0 ||
-            animationInfo.finalState.offset.dy != 0) {
-          final xRange = animationInfo.finalState.offset.dx -
-              animationInfo.initialState.offset.dx;
-          final yRange = animationInfo.finalState.offset.dy -
-              animationInfo.initialState.offset.dy;
+        Widget? returnedWidget = child;
+        final initialState = animationInfo.initialState ?? AnimationState();
+        final finalState = animationInfo.finalState ?? AnimationState();
+        if (initialState.offset.dx != 0 ||
+            initialState.offset.dy != 0 ||
+            finalState.offset.dx != 0 ||
+            finalState.offset.dy != 0) {
+          final xRange = finalState.offset.dx - initialState.offset.dx;
+          final yRange = finalState.offset.dy - initialState.offset.dy;
           final xDelta = xRange * animationInfo.curvedAnimation.value;
           final yDelta = yRange * animationInfo.curvedAnimation.value;
           returnedWidget = Transform.translate(
             offset: Offset(
-              animationInfo.initialState.offset.dx + xDelta,
-              animationInfo.initialState.offset.dy + yDelta,
+              initialState.offset.dx + xDelta,
+              initialState.offset.dy + yDelta,
             ),
             child: returnedWidget,
           );
         }
-        if (animationInfo.initialState.scale != 1 ||
-            animationInfo.finalState.scale != 1) {
-          final range =
-              animationInfo.finalState.scale - animationInfo.initialState.scale;
+        if (initialState.scale != 1 || finalState.scale != 1) {
+          final range = finalState.scale - initialState.scale;
           final delta = range * animationInfo.curvedAnimation.value;
-          final scale = animationInfo.initialState.scale + delta;
+          final scale = initialState.scale + delta;
 
           returnedWidget = Transform.scale(
             scale: scale,
@@ -114,11 +112,9 @@ extension AnimatedWidgetExtension on Widget {
           );
         }
         if (animationInfo.fadeIn) {
-          final opacityRange = animationInfo.finalState.opacity -
-              animationInfo.initialState.opacity;
-          final opacityDelta =
-              animationInfo.curvedAnimation.value * opacityRange;
-          final opacity = animationInfo.initialState.opacity + opacityDelta;
+          final opacityRange = finalState.opacity - initialState.opacity;
+          final opacityDelta = animationInfo.curvedAnimation.value * opacityRange;
+          final opacity = initialState.opacity + opacityDelta;
 
           returnedWidget = Opacity(
             // In cases where the child tree has a Material widget with elevation,
@@ -129,7 +125,7 @@ extension AnimatedWidgetExtension on Widget {
             child: returnedWidget,
           );
         }
-        return returnedWidget;
+        return returnedWidget!;
       },
       child:
           animationInfos.length > 1 ? animated(animationInfos.skip(1)) : this,

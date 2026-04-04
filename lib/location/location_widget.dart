@@ -9,26 +9,32 @@ import 'package:google_fonts/google_fonts.dart';
 
 class LocationWidget extends StatefulWidget {
   const LocationWidget({
-    Key key,
+    Key? key,
     this.title,
     this.description,
     this.url,
     this.location,
   }) : super(key: key);
 
-  final String title;
-  final String description;
-  final String url;
-  final LatLng location;
+  final String? title;
+  final String? description;
+  final String? url;
+  final LatLng? location;
 
   @override
   _LocationWidgetState createState() => _LocationWidgetState();
 }
 
 class _LocationWidgetState extends State<LocationWidget> {
-  LatLng googleMapsCenter;
+  late LatLng googleMapsCenter;
   final googleMapsController = Completer<GoogleMapController>();
   final scaffoldKey = GlobalKey<ScaffoldState>();
+
+  @override
+  void initState() {
+    super.initState();
+    googleMapsCenter = widget.location ?? LatLng(0.0, 0.0);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -49,7 +55,7 @@ class _LocationWidgetState extends State<LocationWidget> {
           ),
         ),
         title: Text(
-          widget.title,
+          widget.title ?? '',
           style: FlutterFlowTheme.of(context).bodyText2.override(
                 fontFamily: 'Playfair Display',
                 fontSize: 18,
@@ -71,7 +77,7 @@ class _LocationWidgetState extends State<LocationWidget> {
                   mainAxisSize: MainAxisSize.max,
                   children: [
                     FlutterFlowYoutubePlayer(
-                      url: widget.url,
+                      url: widget.url ?? '',
                       autoPlay: false,
                       looping: true,
                       mute: false,
@@ -85,7 +91,7 @@ class _LocationWidgetState extends State<LocationWidget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            widget.title,
+                            widget.title ?? '',
                             style: FlutterFlowTheme.of(context).title1.override(
                                   fontFamily: 'Playfair Display',
                                   fontSize: 24,

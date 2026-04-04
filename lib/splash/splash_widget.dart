@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
 
 class SplashWidget extends StatefulWidget {
-  const SplashWidget({Key key}) : super(key: key);
+  const SplashWidget({Key? key}) : super(key: key);
 
   @override
   _SplashWidgetState createState() => _SplashWidgetState();
@@ -91,10 +91,10 @@ class _SplashWidgetState extends State<SplashWidget>
                     fontSize: 45,
                     fontStyle: FontStyle.italic,
                   ),
-            ).animated([animationsMap['textOnPageLoadAnimation']]),
+            ).animated([animationsMap['textOnPageLoadAnimation']!]),
           ],
-        ).animated([animationsMap['columnOnPageLoadAnimation']]),
-      ).animated([animationsMap['containerOnPageLoadAnimation']]),
+        ).animated([animationsMap['columnOnPageLoadAnimation']!]),
+      ).animated([animationsMap['containerOnPageLoadAnimation']!]),
     );
   }
 }
