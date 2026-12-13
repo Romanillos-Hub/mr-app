@@ -1,9 +1,5 @@
 import '../flutter_flow/flutter_flow_google_map.dart';
-import '../flutter_flow/flutter_flow_theme.dart';
-import '../flutter_flow/flutter_flow_util.dart';
-import '../flutter_flow/lat_lng.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 class LocationMapWidget extends StatefulWidget {
   const LocationMapWidget({
@@ -18,7 +14,7 @@ class LocationMapWidget extends StatefulWidget {
 }
 
 class _LocationMapWidgetState extends State<LocationMapWidget> {
-  late LatLng googleMapsCenter;
+  LatLng googleMapsCenter = LatLng(41.25923395111707, -2.5961394648697786);
   final googleMapsController = Completer<GoogleMapController>();
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
@@ -43,8 +39,7 @@ class _LocationMapWidgetState extends State<LocationMapWidget> {
                     child: FlutterFlowGoogleMap(
                       controller: googleMapsController,
                       onCameraIdle: (latLng) => googleMapsCenter = latLng,
-                      initialLocation: googleMapsCenter ??=
-                          LatLng(41.25923395111707, -2.5961394648697786),
+                      initialLocation: googleMapsCenter,
                       markerColor: GoogleMarkerColor.violet,
                       mapType: MapType.normal,
                       style: GoogleMapStyle.standard,

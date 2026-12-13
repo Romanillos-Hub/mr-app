@@ -1,7 +1,4 @@
-import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
-import 'flutter_flow/flutter_flow_theme.dart';
-import 'flutter_flow/flutter_flow_util.dart';
 import 'flutter_flow/internationalization.dart';
 import 'index.dart';
 
