@@ -23,31 +23,20 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  flutter_localizations:
-    sdk: flutter
-  auto_size_text: ^3.0.0
-  cached_network_image: ^3.3.1
-  equatable: ^2.0.5
-  flutter_html: ^3.0.0-beta.2
-  font_awesome_flutter: ^10.7.0
-  google_fonts: ^6.1.0
-  google_maps_flutter: ^2.5.3
-  google_maps_flutter_web: ^0.5.5
+  equatable: ^3.0.0
+  flutter_widget_from_html_core: ^0.18.0
+  geolocator: ^14.2.0
+  google_fonts: ^9.0.0
+  google_maps_flutter: ^2.20.1
+  google_maps_flutter_web: ^0.6.5
+  http: ^1.7.0
   intl: ^0.20.2
-  json_path: ^0.7.2
-  page_transition: ^2.1.0
-  shared_preferences: ^2.2.2
+  json_path: ^0.9.0
+  material_ui: ^1.13.0
+  page_transition: ^2.2.2
   timeago: ^3.6.1
-  url_launcher: ^6.2.4
-  youtube_player_iframe: ^5.1.2
-
-
-  # The following adds the Cupertino Icons font to your application.
-  # Use with the CupertinoIcons class for iOS style icons.
-  cupertino_icons: ^1.0.0
-
-dependency_overrides:
-  provider: ^6.0.0
+  url_launcher: ^6.3.3
+  youtube_player: ^4.0.3
 
 dev_dependencies:
 
@@ -59,6 +48,9 @@ dev_dependencies:
 
 # The following section is specific to Flutter.
 flutter:
+  config:
+    # youtube_player supports Swift Package Manager only, not CocoaPods.
+    enable-swift-package-manager: true
 
   # The following line ensures that the Material Icons font is
   # included with your application, so that you can use the icons in

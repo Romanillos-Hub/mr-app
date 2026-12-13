@@ -4,6 +4,8 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Uso tu ubicación para enseñarte en el mapa dónde estás respecto al lugar de cada vídeo.</string>
 	<key>CFBundleDisplayName</key>
 	<string>romanillos</string>
 	<key>CFBundleExecutable</key>

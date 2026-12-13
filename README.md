@@ -7,24 +7,28 @@ A new Flutter project.
 In a linux terminal:
 
 ```bash
-emulator -avd test_pixel
+flutter emulators --launch test_pixel
 flutter run
 ```
 
-## Getting Started
+## Development
 
-FlutterFlow projects are built to run on the Flutter _stable_ release.
-
-### IMPORTANT:
-
-For projects with Firestore integration, you must first run the following commands to ensure the project compiles:
-
-```
-flutter pub get
-flutter packages pub run build_runner build --delete-conflicting-outputs
-```
-
-This command creates the generated files that parse each Record from Firestore into a schema object.
+- Flutter 3.50.3 stable (Dart 3.14) with JDK 17 (`flutter config --jdk-dir`).
+- Android: Gradle 9.5, AGP 9.3.1, Kotlin 2.4.20, compile/target SDK 36,
+  min SDK 24. The build scripts follow the Flutter app template (Kotlin DSL).
+- iOS: deployment target 15.0, plugins through Swift Package Manager (no
+  CocoaPods, no Podfile): `youtube_player` supports nothing else, and
+  `pubspec.yaml` turns the feature on for this project. Flutter generates the
+  plugins package in `ios/Flutter/ephemeral/` on each build.
+- Location: the video page asks for the location permission once per session
+  to show the user on the map. Without it, `google_maps_flutter_android` logs
+  "Cannot enable MyLocation layer..." when a map opens; that is expected.
+- The app reads the video list from `http://10.0.2.2:8080/video`, which is
+  `localhost:8080` on the host as seen from the Android emulator: start
+  `mr-api` first, or the home page keeps loading.
+- The Google Maps keys live in `android/app/src/main/AndroidManifest.xml`
+  and `web/index.html`.
+- There is no Firestore and no generated code: `flutter pub get` is enough.
 
 ### Getting started continued:
 

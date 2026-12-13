@@ -1,8 +1,4 @@
-import 'package:flutter/gestures.dart';
-import 'package:flutter/material.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
-import 'flutter_flow/flutter_flow_theme.dart';
-import 'flutter_flow/flutter_flow_util.dart';
+import 'package:material_ui/material_ui.dart';
 import 'flutter_flow/internationalization.dart';
 import 'index.dart';
 
@@ -36,10 +32,14 @@ class _MyAppState extends State<MyApp> {
       title: 'romanillos',
       localizationsDelegates: [
         FFLocalizationsDelegate(),
-        GlobalMaterialLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
+        // Material, Cupertino and Widgets localizations from material_ui.
+        ...GlobalMaterialLocalizations.delegates,
       ],
+      // flutter_widget_from_html_core, page_transition and google_maps_flutter use
+      // package:flutter/material.dart; the bridge passes them our theme
+      // and localizations.
+      builder: (context, child) =>
+          MaterialUiCompatibilityBridge(child: child!),
       locale: _locale,
       supportedLocales: const [Locale('en', '')],
       theme: ThemeData(brightness: Brightness.light),

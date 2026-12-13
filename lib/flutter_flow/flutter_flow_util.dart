@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:json_path/json_path.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -9,7 +9,6 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../main.dart';
 
-import 'lat_lng.dart';
 
 export 'lat_lng.dart';
 export 'place.dart';
@@ -21,9 +20,6 @@ T valueOrDefault<T>(T value, T defaultValue) =>
     (value is String && value.isEmpty) || value == null ? defaultValue : value;
 
 String dateTimeFormat(String format, DateTime dateTime) {
-  if (dateTime == null) {
-    return '';
-  }
   if (format == 'relative') {
     return timeago.format(dateTime);
   }
@@ -31,11 +27,15 @@ String dateTimeFormat(String format, DateTime dateTime) {
 }
 
 Future launchURL(String url) async {
-  var uri = Uri.parse(url).toString();
+  final uri = Uri.parse(url);
+  bool launched;
   try {
-    await launch(uri);
+    launched = await launchUrl(uri);
   } catch (e) {
     throw 'Could not launch $uri: $e';
+  }
+  if (!launched) {
+    throw 'Could not launch $uri';
   }
 }
 
@@ -194,7 +194,7 @@ void showSnackbar(
 
 extension FFStringExt on String {
   String maybeHandleOverflow({required int maxChars, String replacement = ''}) =>
-      maxChars != null && length > maxChars
+      length > maxChars
           ? replaceRange(maxChars, null, replacement)
           : this;
 }

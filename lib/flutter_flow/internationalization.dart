@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter/foundation.dart';
 
 class FFLocalizations {
@@ -22,7 +22,7 @@ class FFLocalizations {
   String getVariableText({
     String enText = '',
   }) =>
-      [enText][languageIndex] ?? '';
+      [enText][languageIndex];
 }
 
 class FFLocalizationsDelegate extends LocalizationsDelegate<FFLocalizations> {

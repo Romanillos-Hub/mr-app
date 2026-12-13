@@ -43,7 +43,6 @@ class ApiCallResponse {
 }
 
 class ApiManager {
-  ApiManager._();
 
   // Cache that will ensure identical calls are not repeatedly made.
   static Map<ApiCallRecord, ApiCallResponse> _apiCache = {};
@@ -136,11 +135,11 @@ class ApiManager {
         break;
       case BodyType.JSON:
         contentType = 'application/json';
-        postBody = body ?? json.encode(params ?? {});
+        postBody = body;
         break;
       case BodyType.TEXT:
         contentType = 'text/plain';
-        postBody = body ?? json.encode(params ?? {});
+        postBody = body;
         break;
       case BodyType.X_WWW_FORM_URL_ENCODED:
         contentType = 'application/x-www-form-urlencoded';
@@ -194,7 +193,7 @@ class ApiManager {
     }
 
     // If caching is on, cache the result (if present).
-    if (cache && result != null) {
+    if (cache) {
       _apiCache[callRecord] = result;
     }
 
