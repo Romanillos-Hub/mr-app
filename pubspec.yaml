@@ -44,7 +44,7 @@ dependencies:
   shared_preferences: ^2.2.2
   timeago: ^3.6.1
   url_launcher: ^6.2.4
-  youtube_player_iframe: ^6.0.4
+  youtube_player: ^4.0.3
 
 
   # The following adds the Cupertino Icons font to your application.
