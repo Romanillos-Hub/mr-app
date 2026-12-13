@@ -50,7 +50,7 @@ class FlutterFlowGoogleMap extends StatefulWidget {
     this.allowInteraction = true,
     this.allowZoom = true,
     this.showZoomControls = true,
-    this.showLocation = true,
+    this.showLocation = false,
     this.showCompass = false,
     this.showMapToolbar = false,
     this.showTraffic = false,

@@ -47,7 +47,7 @@ class _LocationMapWidgetState extends State<LocationMapWidget> {
                       allowInteraction: true,
                       allowZoom: true,
                       showZoomControls: true,
-                      showLocation: true,
+                      showLocation: false,
                       showCompass: false,
                       showMapToolbar: false,
                       showTraffic: false,
