@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:json_path/json_path.dart';
 import 'package:timeago/timeago.dart' as timeago;
@@ -31,11 +31,15 @@ String dateTimeFormat(String format, DateTime dateTime) {
 }
 
 Future launchURL(String url) async {
-  var uri = Uri.parse(url).toString();
+  final uri = Uri.parse(url);
+  bool launched;
   try {
-    await launch(uri);
+    launched = await launchUrl(uri);
   } catch (e) {
     throw 'Could not launch $uri: $e';
+  }
+  if (!launched) {
+    throw 'Could not launch $uri';
   }
 }
 

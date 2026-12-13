@@ -1,6 +1,6 @@
 import 'dart:async';
 import 'dart:math';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
 import 'lat_lng.dart' as latlng;
 
@@ -100,10 +100,8 @@ class _FlutterFlowGoogleMapState extends State<FlutterFlowGoogleMap> {
   Widget build(BuildContext context) => AbsorbPointer(
         absorbing: !widget.allowInteraction,
         child: GoogleMap(
-          onMapCreated: (controller) async {
-            _controller.complete(controller);
-            await controller.setMapStyle(googleMapStyleStrings[widget.style]);
-          },
+          onMapCreated: (controller) => _controller.complete(controller),
+          style: googleMapStyleStrings[widget.style],
           onCameraIdle: onCameraIdle,
           onCameraMove: (position) => currentMapCenter = position.target,
           initialCameraPosition: CameraPosition(
