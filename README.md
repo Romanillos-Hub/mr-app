@@ -16,7 +16,11 @@ flutter run
 - Flutter 3.50.3 stable (Dart 3.14) with JDK 17 (`flutter config --jdk-dir`).
 - Android: Gradle 9.5, AGP 9.3.1, Kotlin 2.4.20, compile/target SDK 36,
   min SDK 24. The build scripts follow the Flutter app template (Kotlin DSL).
-- iOS: deployment target 15.0.
+- iOS: deployment target 15.0. `youtube_player` supports Swift Package
+  Manager only. Every plugin ships a `Package.swift`, and Flutter migrates the
+  Xcode project to Swift Package Manager on the first `flutter build ios` on a
+  Mac; review and commit that change. The Podfile can then go
+  (`pod deintegrate`) if Flutter reports it is no longer needed.
 - The app reads the video list from `http://10.0.2.2:8080/video`, which is
   `localhost:8080` on the host as seen from the Android emulator: start
   `mr-api` first, or the home page keeps loading.
