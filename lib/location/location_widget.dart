@@ -1,6 +1,7 @@
 import '../flutter_flow/flutter_flow_google_map.dart';
 import '../flutter_flow/flutter_flow_theme.dart';
 import '../flutter_flow/flutter_flow_youtube_player.dart';
+import 'location_permission.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 
@@ -27,10 +28,17 @@ class _LocationWidgetState extends State<LocationWidget> {
   final googleMapsController = Completer<GoogleMapController>();
   final scaffoldKey = GlobalKey<ScaffoldState>();
 
+  /// Null until the location permission is resolved. The map is built only
+  /// then: google_maps_flutter checks the permission when the map is created.
+  bool? showUserLocation;
+
   @override
   void initState() {
     super.initState();
     googleMapsCenter = widget.location ?? LatLng(0.0, 0.0);
+    requestLocationPermission().then((granted) {
+      if (mounted) setState(() => showUserLocation = granted);
+    });
   }
 
   @override
@@ -130,24 +138,26 @@ class _LocationWidgetState extends State<LocationWidget> {
                               Container(
                                 height: 290,
                                 decoration: BoxDecoration(),
-                                child: FlutterFlowGoogleMap(
-                                  controller: googleMapsController,
-                                  onCameraIdle: (latLng) =>
-                                      googleMapsCenter = latLng,
-                                  initialLocation: googleMapsCenter,
-                                  markerColor: GoogleMarkerColor.violet,
-                                  mapType: MapType.normal,
-                                  style: GoogleMapStyle.standard,
-                                  initialZoom: 14,
-                                  allowInteraction: true,
-                                  allowZoom: true,
-                                  showZoomControls: true,
-                                  showLocation: false,
-                                  showCompass: false,
-                                  showMapToolbar: false,
-                                  showTraffic: false,
-                                  centerMapOnMarkerTap: true,
-                                ),
+                                child: showUserLocation == null
+                                    ? null
+                                    : FlutterFlowGoogleMap(
+                                        controller: googleMapsController,
+                                        onCameraIdle: (latLng) =>
+                                            googleMapsCenter = latLng,
+                                        initialLocation: googleMapsCenter,
+                                        markerColor: GoogleMarkerColor.violet,
+                                        mapType: MapType.normal,
+                                        style: GoogleMapStyle.standard,
+                                        initialZoom: 14,
+                                        allowInteraction: true,
+                                        allowZoom: true,
+                                        showZoomControls: true,
+                                        showLocation: showUserLocation!,
+                                        showCompass: false,
+                                        showMapToolbar: false,
+                                        showTraffic: false,
+                                        centerMapOnMarkerTap: true,
+                                      ),
                               ),
                             ],
                           ),
