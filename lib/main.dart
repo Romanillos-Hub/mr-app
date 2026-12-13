@@ -35,7 +35,7 @@ class _MyAppState extends State<MyApp> {
         // Material, Cupertino and Widgets localizations from material_ui.
         ...GlobalMaterialLocalizations.delegates,
       ],
-      // flutter_html, page_transition and google_maps_flutter still use
+      // flutter_widget_from_html_core, page_transition and google_maps_flutter use
       // package:flutter/material.dart; the bridge passes them our theme
       // and localizations.
       builder: (context, child) =>

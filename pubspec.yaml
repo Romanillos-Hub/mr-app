@@ -28,14 +28,11 @@ dependencies:
   auto_size_text: ^3.0.0
   cached_network_image: ^4.1.1
   equatable: ^3.0.0
-  flutter_html: ^3.0.0-beta.2
+  flutter_widget_from_html_core: ^0.18.0
   font_awesome_flutter: ^11.0.0
   google_fonts: ^9.0.0
   google_maps_flutter: ^2.5.3
   google_maps_flutter_web: ^0.6.5
-  # flutter_html 3.0.0 imports html's internal top-level `matches`, removed in
-  # html 0.15.7. Drop this pin when flutter_html stops using it.
-  html: ">=0.15.5 <0.15.7"
   http: ^1.7.0
   intl: ^0.20.2
   json_path: ^0.9.0

@@ -2,7 +2,7 @@ import '../flutter_flow/flutter_flow_google_map.dart';
 import '../flutter_flow/flutter_flow_theme.dart';
 import '../flutter_flow/flutter_flow_youtube_player.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:flutter_html/flutter_html.dart';
+import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 
 class LocationWidget extends StatefulWidget {
   const LocationWidget({
@@ -108,8 +108,8 @@ class _LocationWidgetState extends State<LocationWidget> {
                                       width: MediaQuery.of(context).size.width *
                                           0.8,
                                       decoration: BoxDecoration(),
-                                      child: Html(
-                                        data: widget.description,
+                                      child: HtmlWidget(
+                                        widget.description ?? '',
                                       ),
                                     ),
                                   ),
