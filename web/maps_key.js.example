@@ -1,0 +1,4 @@
+// Copy to web/maps_key.js (ignored by git) and set the key.
+document.write(
+  '<script src="https://maps.googleapis.com/maps/api/js?key=YOUR_WEB_KEY"><\/script>'
+);

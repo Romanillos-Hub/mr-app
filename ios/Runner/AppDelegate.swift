@@ -9,7 +9,9 @@ import GoogleMaps
     _ application: UIApplication,
     didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]?
   ) -> Bool {
-    GMSServices.provideAPIKey("REMOVED_GOOGLE_API_KEY")
+    // From ios/Flutter/Secrets.xcconfig, through Info.plist.
+    let mapsApiKey = Bundle.main.object(forInfoDictionaryKey: "MapsApiKey") as? String
+    GMSServices.provideAPIKey(mapsApiKey ?? "MISSING")
     GeneratedPluginRegistrant.register(with: self)
     return super.application(application, didFinishLaunchingWithOptions: launchOptions)
   }

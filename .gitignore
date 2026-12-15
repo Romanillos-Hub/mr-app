@@ -38,7 +38,6 @@
 .firebase/
 
 # Web related
-lib/generated_plugin_registrant.dart
 
 # Symbolication related
 app.*.symbols
@@ -50,3 +49,11 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Secrets: each has a .example next to it
+.env
+.env.*
+!.env.example
+/android/secrets.properties
+/ios/Flutter/Secrets.xcconfig
+/web/maps_key.js

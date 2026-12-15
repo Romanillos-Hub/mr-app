@@ -26,8 +26,10 @@ flutter run
 - The app reads the video list from `http://10.0.2.2:8080/video`, which is
   `localhost:8080` on the host as seen from the Android emulator: start
   `mr-api` first, or the home page keeps loading.
-- The Google Maps keys live in `android/app/src/main/AndroidManifest.xml`
-  and `web/index.html`.
+- The Google Maps keys are not in git. Copy each `.example` file without the
+  suffix and set the key: `android/secrets.properties`,
+  `ios/Flutter/Secrets.xcconfig` and `web/maps_key.js`. Without them the app
+  builds, but the map stays empty.
 - There is no Firestore and no generated code: `flutter pub get` is enough.
 
 ### Getting started continued:
