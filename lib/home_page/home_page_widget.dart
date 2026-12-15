@@ -16,6 +16,8 @@ class _HomePageWidgetState extends State<HomePageWidget> {
 
   @override
   Widget build(BuildContext context) {
+    // The photo runs under the status bar; the title starts below it.
+    final topInset = MediaQuery.paddingOf(context).top;
     return Scaffold(
       key: scaffoldKey,
       backgroundColor: FlutterFlowTheme.of(context).secondaryColor,
@@ -30,12 +32,12 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                   child: Image.asset(
                     'assets/images/romanillos-soria-ni-imaginas-1.jpeg',
                     width: double.infinity,
-                    height: 255,
+                    height: 255 + topInset,
                     fit: BoxFit.cover,
                   ),
                 ),
                 Padding(
-                  padding: EdgeInsetsDirectional.fromSTEB(25, 25, 25, 0),
+                  padding: EdgeInsetsDirectional.fromSTEB(25, 25 + topInset, 25, 0),
                   child: Container(
                     width: MediaQuery.of(context).size.width,
                     height: 150,
@@ -48,7 +50,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                 Align(
                   alignment: AlignmentDirectional(0, 0),
                   child: Padding(
-                    padding: EdgeInsetsDirectional.fromSTEB(20, 30, 20, 0),
+                    padding: EdgeInsetsDirectional.fromSTEB(20, 30 + topInset, 20, 0),
                     child: Column(
                       mainAxisSize: MainAxisSize.max,
                       children: [
