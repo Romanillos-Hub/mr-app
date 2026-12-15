@@ -108,7 +108,7 @@ class _HomePageWidgetState extends State<HomePageWidget> {
                                       crossAxisCount: 2,
                                       crossAxisSpacing: 10,
                                       mainAxisSpacing: 10,
-                                      childAspectRatio: 1.6,
+                                      childAspectRatio: 1.35,
                                     ),
                                     primary: false,
                                     shrinkWrap: true,
