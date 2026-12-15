@@ -4,11 +4,17 @@ import 'api_manager.dart';
 
 export 'api_manager.dart' show ApiCallResponse;
 
+/// Override with `--dart-define=API_URL=...` to use a local mr-api.
+const _apiUrl = String.fromEnvironment(
+  'API_URL',
+  defaultValue: 'https://api.romanillos.net',
+);
+
 class GetSiempreAbiertoVideosCall {
   static Future<ApiCallResponse> call() {
     return ApiManager.instance.makeApiCall(
       callName: 'Get Siempre Abierto Videos',
-      apiUrl: 'http://10.0.2.2:8080/video',
+      apiUrl: '$_apiUrl/video',
       callType: ApiCallType.GET,
       headers: {},
       params: {},

@@ -5,6 +5,10 @@ import 'location_permission.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 
+/// The API sends line breaks as the two characters `\n`; HTML needs `<br>`.
+String descriptionToHtml(String description) =>
+    description.replaceAll(r'\n', '<br>').replaceAll('\n', '<br>');
+
 class LocationWidget extends StatefulWidget {
   const LocationWidget({
     Key? key,
@@ -117,7 +121,9 @@ class _LocationWidgetState extends State<LocationWidget> {
                                           0.8,
                                       decoration: BoxDecoration(),
                                       child: HtmlWidget(
-                                        widget.description ?? '',
+                                        descriptionToHtml(
+                                          widget.description ?? '',
+                                        ),
                                       ),
                                     ),
                                   ),
