@@ -1,3 +1,4 @@
+import '../backend/api_client.dart';
 import '../flutter_flow/flutter_flow_google_map.dart';
 import '../flutter_flow/flutter_flow_theme.dart';
 import '../flutter_flow/flutter_flow_youtube_player.dart';
@@ -5,26 +6,19 @@ import 'location_permission.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter_widget_from_html_core/flutter_widget_from_html_core.dart';
 
-/// The API sends line breaks as the two characters `\n`; HTML needs `<br>`.
+/// HTML needs `<br>` for a line break. The API sends real ones; descriptions
+/// written for the old one may still have the two characters `\n`.
 String descriptionToHtml(String description) =>
     description.replaceAll(r'\n', '<br>').replaceAll('\n', '<br>');
 
 class LocationWidget extends StatefulWidget {
-  const LocationWidget({
-    Key? key,
-    this.title,
-    this.description,
-    this.url,
-    this.location,
-  }) : super(key: key);
+  const LocationWidget({super.key, required this.video, required this.api});
 
-  final String? title;
-  final String? description;
-  final String? url;
-  final LatLng? location;
+  final Video video;
+  final ApiClient api;
 
   @override
-  _LocationWidgetState createState() => _LocationWidgetState();
+  State<LocationWidget> createState() => _LocationWidgetState();
 }
 
 class _LocationWidgetState extends State<LocationWidget> {
@@ -39,7 +33,7 @@ class _LocationWidgetState extends State<LocationWidget> {
   @override
   void initState() {
     super.initState();
-    googleMapsCenter = widget.location ?? LatLng(0.0, 0.0);
+    googleMapsCenter = LatLng(widget.video.latitude, widget.video.longitude);
     requestLocationPermission().then((granted) {
       if (mounted) setState(() => showUserLocation = granted);
     });
@@ -53,18 +47,13 @@ class _LocationWidgetState extends State<LocationWidget> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         automaticallyImplyLeading: true,
-        leading: InkWell(
-          onTap: () async {
-            Navigator.pop(context);
-          },
-          child: Icon(
-            Icons.arrow_back,
-            color: Colors.black,
-            size: 24,
-          ),
+        leading: IconButton(
+          tooltip: 'Volver',
+          onPressed: () => Navigator.pop(context),
+          icon: Icon(Icons.arrow_back, color: Colors.black, size: 24),
         ),
         title: Text(
-          widget.title ?? '',
+          widget.video.title,
           style: FlutterFlowTheme.of(context).bodyText2.override(
                 fontFamily: 'Playfair Display',
                 fontSize: 18,
@@ -86,7 +75,7 @@ class _LocationWidgetState extends State<LocationWidget> {
                   mainAxisSize: MainAxisSize.max,
                   children: [
                     FlutterFlowYoutubePlayer(
-                      url: widget.url ?? '',
+                      url: widget.video.videoUrl,
                       autoPlay: false,
                       looping: true,
                       mute: false,
@@ -100,7 +89,7 @@ class _LocationWidgetState extends State<LocationWidget> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            widget.title ?? '',
+                            widget.video.title,
                             style: FlutterFlowTheme.of(context).title1.override(
                                   fontFamily: 'Playfair Display',
                                   fontSize: 24,
@@ -122,7 +111,7 @@ class _LocationWidgetState extends State<LocationWidget> {
                                       decoration: BoxDecoration(),
                                       child: HtmlWidget(
                                         descriptionToHtml(
-                                          widget.description ?? '',
+                                          widget.video.description,
                                         ),
                                       ),
                                     ),

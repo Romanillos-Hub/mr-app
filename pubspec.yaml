@@ -23,19 +23,14 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  equatable: ^3.0.0
   flutter_widget_from_html_core: ^0.18.0
   geolocator: ^14.2.0
   google_fonts: ^9.0.0
   google_maps_flutter: ^2.20.1
   google_maps_flutter_web: ^0.6.5
   http: ^1.7.0
-  intl: ^0.20.2
-  json_path: ^0.9.0
   material_ui: ^1.13.0
   page_transition: ^2.2.2
-  timeago: ^3.6.1
-  url_launcher: ^6.3.3
   youtube_player: ^4.0.3
 
 dev_dependencies:
