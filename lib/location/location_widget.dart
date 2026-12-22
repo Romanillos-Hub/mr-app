@@ -1,4 +1,5 @@
 import '../backend/api_client.dart';
+import '../comments/comments_section.dart';
 import '../flutter_flow/flutter_flow_google_map.dart';
 import '../flutter_flow/flutter_flow_theme.dart';
 import '../flutter_flow/flutter_flow_youtube_player.dart';
@@ -43,7 +44,6 @@ class _LocationWidgetState extends State<LocationWidget> {
   Widget build(BuildContext context) {
     return Scaffold(
       key: scaffoldKey,
-      resizeToAvoidBottomInset: false,
       appBar: AppBar(
         backgroundColor: Colors.white,
         automaticallyImplyLeading: true,
@@ -153,6 +153,10 @@ class _LocationWidgetState extends State<LocationWidget> {
                                         showTraffic: false,
                                         centerMapOnMarkerTap: true,
                                       ),
+                              ),
+                              CommentsSection(
+                                videoId: widget.video.id,
+                                api: widget.api,
                               ),
                             ],
                           ),
