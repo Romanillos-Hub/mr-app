@@ -23,9 +23,17 @@ flutter run
 - Location: the video page asks for the location permission once per session
   to show the user on the map. Without it, `google_maps_flutter_android` logs
   "Cannot enable MyLocation layer..." when a map opens; that is expected.
-- The app reads the video list from `https://api.romanillos.net`. To use a
-  local `mr-api` from the Android emulator:
+- Data: the videos and their comments come from the JSON:API server
+  ([mr-server](https://github.com/Romanillos-Hub/mr-server), contract in its
+  `api/openapi/video.yaml` and `comment.yaml`), by default at
+  `https://api.romanillos.net`. To use a local server from the Android
+  emulator:
   `flutter run --dart-define=API_URL=http://10.0.2.2:8080`.
+  The client is in `lib/backend/`.
+- Comments are sent without an account and show up once reviewed. The server
+  takes a few a minute from one address; the form says how long to wait.
+- Tests: `flutter test`. They fake the server (`test/support/api.dart`), so
+  they need no network.
 - The Google Maps keys are not in git. Copy each `.example` file without the
   suffix and set the key: `android/secrets.properties`,
   `ios/Flutter/Secrets.xcconfig` and `web/maps_key.js`. Without them the app
