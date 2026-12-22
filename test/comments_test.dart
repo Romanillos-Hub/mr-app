@@ -286,7 +286,7 @@ void main() {
         tester,
         server(
           onSend: (_) async =>
-              refusal(429, ['rate-limited'], headers: {'retry-after': '3'}),
+              refusal(429, ['rate-limited'], headers: {'retry-after': '62'}),
         ),
       );
       await write(tester);
@@ -294,14 +294,14 @@ void main() {
       await tester.pump();
 
       FilledButton button() => tester.widget(find.byType(FilledButton));
-      expect(find.textContaining('Espera 3 s'), findsOneWidget);
+      expect(find.textContaining('Espera 1 min 2 s'), findsOneWidget);
       expect(button().onPressed, isNull);
       expectKept(tester);
 
-      await tester.pump(const Duration(seconds: 1));
-      expect(find.textContaining('Espera 2 s'), findsOneWidget);
+      await tester.pump(const Duration(seconds: 3));
+      expect(find.textContaining('Espera 59 s'), findsOneWidget);
 
-      await tester.pump(const Duration(seconds: 2));
+      await tester.pump(const Duration(seconds: 59));
       expect(find.textContaining('Espera'), findsNothing);
       expect(button().onPressed, isNotNull);
     });

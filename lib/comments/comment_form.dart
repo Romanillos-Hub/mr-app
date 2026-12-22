@@ -144,6 +144,10 @@ class _CommentFormState extends State<CommentForm> {
     });
   }
 
+  static String _duration(int seconds) => seconds < 60
+      ? '$seconds s'
+      : '${seconds ~/ 60} min ${seconds % 60} s';
+
   void _startWaiting(int seconds) {
     _timer?.cancel();
     _wait = seconds < 1 ? 1 : seconds;
@@ -185,7 +189,7 @@ class _CommentFormState extends State<CommentForm> {
     final theme = FlutterFlowTheme.of(context);
     final waiting = _wait > 0;
     final message = waiting
-        ? 'Has enviado varios seguidos. Espera $_wait s y vuelve a intentarlo.'
+        ? 'Has enviado varios seguidos. Espera ${_duration(_wait)} y vuelve a intentarlo.'
         : _message;
     final form = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
