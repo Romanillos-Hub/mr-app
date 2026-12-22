@@ -47,7 +47,7 @@ class _MyAppState extends State<MyApp> {
       // and localizations.
       builder: (context, child) => MaterialUiCompatibilityBridge(child: child!),
       locale: _locale,
-      supportedLocales: const [Locale('en', '')],
+      supportedLocales: const [Locale('es')],
       theme: ThemeData(brightness: Brightness.light),
       themeMode: _themeMode,
       home: HomePageWidget(api: _api),
