@@ -67,6 +67,8 @@ class _CommentFormState extends State<CommentForm> {
       _sending = _nameError == null && _textError == null;
     });
     if (!_sending) return;
+    // Without the keyboard, the answer is not hidden behind it.
+    FocusManager.instance.primaryFocus?.unfocus();
     try {
       await widget.api.sendComment(
         id: _id,
@@ -159,7 +161,13 @@ class _CommentFormState extends State<CommentForm> {
       errorMaxLines: 4,
       filled: true,
       fillColor: Colors.white,
-      floatingLabelStyle: TextStyle(color: color),
+      // Red only while writing in the field, or it would look like an error.
+      floatingLabelStyle: WidgetStateTextStyle.resolveWith(
+        (states) => states.contains(WidgetState.focused)
+            ? TextStyle(color: color)
+            : const TextStyle(),
+      ),
+      alignLabelWithHint: true,
       border: const OutlineInputBorder(),
       focusedBorder: OutlineInputBorder(
         borderSide: BorderSide(color: color, width: 2),
@@ -179,7 +187,7 @@ class _CommentFormState extends State<CommentForm> {
     final message = waiting
         ? 'Has enviado varios seguidos. Espera $_wait s y vuelve a intentarlo.'
         : _message;
-    return Column(
+    final form = Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
         TextField(
@@ -229,6 +237,15 @@ class _CommentFormState extends State<CommentForm> {
           child: Text(_sending ? 'Enviando…' : 'Enviar'),
         ),
       ],
+    );
+    // The cursor in the colour of the app, not in the default purple.
+    return TextSelectionTheme(
+      data: TextSelectionThemeData(
+        cursorColor: theme.primaryColor,
+        selectionColor: theme.primaryColor.withValues(alpha: 0.3),
+        selectionHandleColor: theme.primaryColor,
+      ),
+      child: form,
     );
   }
 }

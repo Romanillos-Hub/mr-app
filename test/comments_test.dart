@@ -162,6 +162,8 @@ void main() {
       });
       expect(find.text(thanks), findsOneWidget);
       expect(written(tester, textField), isEmpty);
+      // The keyboard closes, so that the answer is seen.
+      expect(tester.testTextInput.isVisible, isFalse);
       // It is not in the list: it waits for review.
       expect(find.text('Todavía no hay comentarios.'), findsOneWidget);
     });
